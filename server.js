@@ -6,7 +6,7 @@ const multer = require('multer');
 const app = express();
 const PORT = process.env.PORT || 8080;
 
-const uploadsDir = path.join(__dirname, 'public', 'uploads');
+const uploadsDir = path.join(__dirname, 'uploads');
 const dataDir = path.join(__dirname, 'data');
 
 if (!fs.existsSync(uploadsDir)) fs.mkdirSync(uploadsDir, { recursive: true });
@@ -31,7 +31,7 @@ const upload = multer({
 });
 
 app.use(express.json());
-app.use(express.static(path.join(__dirname, 'public')));
+app.use(express.static(path.join(__dirname
 
 app.get('/health', (req, res) => {
   res.status(200).json({ status: 'ok', app: 'farmacia-souza' });
