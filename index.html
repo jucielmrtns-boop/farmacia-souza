@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Farmácia Souza - Pedidos Online e Receitas</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="brand">
+        <div class="brand-cross">+</div>
+        <div>
+          <h1 id="farmaciaNome">Farmácia Souza</h1>
+          <p id="farmaciaSlogan">Valorizando sua Saúde</p>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button id="btnToggleAdmin" class="btn-outline-light" title="Painel da Farmácia">
+          Painel Farmácia
+        </button>
+        <button id="btnAbrirCarrinho" class="btn-cart">
+          Carrinho (<span id="cartCount">0</span>)
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- VISÃO DO CLIENTE -->
+    <section id="clienteView">
+      <div class="hero-banner">
+        <div class="hero-text">
+          <span class="badge-destaque">Entrega Rápida e Segura</span>
+          <h2>Peça seus medicamentos sem sair de casa</h2>
+          <p>Escolha os produtos abaixo ou envie a foto da sua receita médica diretamente para nossa equipe farmacêutica avaliar.</p>
+          <div class="hero-buttons">
+            <a href="#secaoReceita" class="btn-primary">Anexar Receita Agora</a>
+            <a href="#catalogo" class="btn-secondary">Ver Medicamentos</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- ANEXAR RECEITA RÁPIDA -->
+      <section id="secaoReceita" class="card-section recipe-highlight">
+        <div class="section-header">
+          <h3>Enviar Receita Médica (Orçamento ou Pedido)</h3>
+          <p>Tire uma foto nítida ou envie o PDF da receita. Você pode pedir só pela receita ou juntar com itens do carrinho.</p>
+        </div>
+        <div class="recipe-upload-box">
+          <label for="receitaInput" class="upload-area" id="uploadArea">
+            <span class="upload-icon">+</span>
+            <strong id="uploadLabelTitle">Clique para selecionar foto ou PDF da receita</strong>
+            <small id="uploadLabelSub">Formatos aceitos: JPG, PNG, PDF (máx. 10MB)</small>
+            <input type="file" id="receitaInput" accept="image/*,.pdf" hidden />
+          </label>
+          <div id="receitaPreviewBox" class="recipe-preview hidden">
+            <img id="receitaPreviewImg" alt="Prévia da receita" />
+            <div class="preview-info">
+              <span id="receitaFileName">receita.jpg</span>
+              <button type="button" id="btnRemoverReceita" class="btn-remove">Remover</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- CATÁLOGO DE MEDICAMENTOS -->
+      <section id="catalogo" class="card-section">
+        <div class="catalog-top">
+          <h3>Escolha seus Medicamentos e Produtos</h3>
+          <div class="filters">
+            <input type="text" id="buscaInput" placeholder="Buscar medicamento, vitamina..." />
+            <select id="categoriaSelect">
+              <option value="Todos">Todas as categorias</option>
+            </select>
+          </div>
+        </div>
+        <div id="produtosGrid" class="products-grid"></div>
+      </section>
+
+      <!-- FINALIZAR PEDIDO -->
+      <section id="checkoutSection" class="card-section checkout-box">
+        <h3>Finalizar Pedido</h3>
+        <div class="checkout-grid">
+          <div class="checkout-summary">
+            <h4>Resumo do Carrinho</h4>
+            <div id="cartItemsList" class="cart-list">
+              <p class="empty-msg">Nenhum medicamento adicionado ainda. Você também pode enviar apenas a receita.</p>
+            </div>
+            <div class="totals">
+              <div><span>Subtotal:</span> <strong id="subtotalValor">R$ 0,00</strong></div>
+              <div><span>Taxa de entrega:</span> <strong id="entregaValor">R$ 5,00</strong></div>
+              <div class="total-final"><span>Total estimado:</span> <strong id="totalValor">R$ 5,00</strong></div>
+            </div>
+          </div>
+
+          <form id="pedidoForm" class="checkout-form">
+            <h4>Seus Dados para Entrega</h4>
+            <label>
+              Seu Nome *
+              <input type="text" id="clienteNome" required placeholder="Ex: Maria Silva" />
+            </label>
+            <label>
+              WhatsApp / Telefone *
+              <input type="tel" id="clienteTelefone" required placeholder="Ex: (87) 99999-9999" />
+            </label>
+            <label>
+              Tipo de Recebimento
+              <select id="tipoEntrega">
+                <option value="Entrega">Receber em casa (Delivery)</option>
+                <option value="Retirada">Retirar na Farmácia Souza</option>
+              </select>
+            </label>
+            <label id="campoEndereco">
+              Endereço Completo *
+              <input type="text" id="clienteEndereco" placeholder="Rua, número, bairro, ponto de referência" />
+            </label>
+            <label>
+              Forma de Pagamento
+              <select id="formaPagamento">
+                <option value="Pix">Pix</option>
+                <option value="Cartão na Entrega">Cartão (Crédito/Débito na entrega)</option>
+                <option value="Dinheiro">Dinheiro</option>
+              </select>
+            </label>
+            <label>
+              Observações / Pedido por Receita
+              <textarea id="clienteObs" rows="2" placeholder="Ex: Preciso dos remédios da receita anexada, troco para R$ 50..."></textarea>
+            </label>
+
+            <button type="submit" id="btnEnviarPedido" class="btn-submit">
+              Enviar Pedido e Receita para Farmácia
+            </button>
+          </form>
+        </div>
+      </section>
+    </section>
+
+    <!-- PAINEL DA FARMÁCIA (VISUALIZAR RECEITAS E PEDIDOS) -->
+    <section id="adminView" class="card-section hidden">
+      <div class="admin-header">
+        <div>
+          <h3>Painel da Farmácia Souza — Pedidos e Receitas</h3>
+          <p>Acompanhe os pedidos recebidos e visualize as receitas anexadas pelos clientes.</p>
+        </div>
+        <div class="admin-actions">
+          <button id="btnAtualizarPedidos" class="btn-secondary">Atualizar Lista</button>
+          <button id="btnVoltarLoja" class="btn-primary">Voltar para Loja</button>
+        </div>
+      </div>
+      <div id="listaPedidosAdmin" class="orders-admin-list">
+        <p>Carregando pedidos...</p>
+      </div>
+    </section>
+  </main>
+
+  <!-- MODAL DE CONFIRMAÇÃO -->
+  <div id="modalSucesso" class="modal hidden">
+    <div class="modal-content">
+      <div class="success-check">✓</div>
+      <h3>Pedido Registrado com Sucesso!</h3>
+      <p id="modalTexto">Seu pedido e sua receita já estão disponíveis no painel da Farmácia Souza.</p>
+      <div class="modal-buttons">
+        <a id="btnWhatsAppConfirm" href="#" target="_blank" class="btn-whatsapp">
+          Confirmar também no WhatsApp
+        </a>
+        <button id="btnFecharModal" class="btn-secondary">Fechar</button>
+      </div>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <div class="container">
+      <p><strong id="footerNome">Farmácia Souza</strong> — <span id="footerHorario"></span></p>
+    </div>
+  </footer>
+
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
