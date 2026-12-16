@@ -31,7 +31,7 @@ const upload = multer({
 });
 
 app.use(express.json());
-app.use(express.static(path.join(__dirname
+app.use(express.static(path.join(__dirname));
 
 app.get('/health', (req, res) => {
   res.status(200).json({ status: 'ok', app: 'farmacia-souza' });
